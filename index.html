@@ -1411,33 +1411,34 @@
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
         }
 
-        /* ==================== 生日特辑样式 ==================== */
+        /* ==================== 生日 / 纪念日特辑样式 ==================== */
         .news-birthday {
+            --memo-accent: 255, 105, 180;
             display: flex;
             align-items: center;
             gap: 16px;
             padding: 20px;
             background: linear-gradient(135deg, 
-                rgba(255, 182, 193, 0.15) 0%, 
-                rgba(255, 105, 180, 0.2) 50%,
-                rgba(255, 182, 193, 0.15) 100%);
+                rgba(var(--memo-accent), 0.08) 0%, 
+                rgba(var(--memo-accent), 0.2) 50%,
+                rgba(var(--memo-accent), 0.08) 100%);
             border-radius: 14px;
-            border: 1px solid rgba(255, 105, 180, 0.4);
+            border: 1px solid rgba(var(--memo-accent), 0.4);
             margin-bottom: 18px;
             position: relative;
             overflow: hidden;
             box-shadow: 
-                0 0 25px rgba(255, 105, 180, 0.2),
+                0 0 25px rgba(var(--memo-accent), 0.2),
                 inset 0 1px 0 rgba(255, 255, 255, 0.15);
             animation: birthdayGlow 2s ease-in-out infinite;
         }
 
         @keyframes birthdayGlow {
             0%, 100% { 
-                box-shadow: 0 0 25px rgba(255, 105, 180, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+                box-shadow: 0 0 25px rgba(var(--memo-accent), 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
             }
             50% { 
-                box-shadow: 0 0 40px rgba(255, 105, 180, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                box-shadow: 0 0 40px rgba(var(--memo-accent), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             }
         }
 
@@ -1461,7 +1462,7 @@
             font-size: 48px;
             flex-shrink: 0;
             animation: bounce 1s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+            filter: drop-shadow(0 0 10px rgba(var(--memo-accent), 0.5));
         }
 
         .news-birthday-content {
@@ -1473,7 +1474,7 @@
         .news-birthday-title {
             font-family: var(--font-mono);
             font-size: 14px;
-            color: #ff69b4;
+            color: rgb(var(--memo-accent));
             letter-spacing: 3px;
             text-transform: uppercase;
             margin-bottom: 6px;
@@ -3157,9 +3158,9 @@
                     </div>
                 </div>
                 
-                <!-- 生日特辑区（JS动态显示） -->
+                <!-- 生日 / 纪念日特辑区（JS动态显示） -->
                 <div class="news-birthday" id="news-birthday" style="display: none;">
-                    <div class="news-birthday-icon">🎂</div>
+                    <div class="news-birthday-icon" id="birthday-icon">🎂</div>
                     <div class="news-birthday-content">
                         <div class="news-birthday-title" id="birthday-title">🎉 生日特辑</div>
                         <div class="news-birthday-text" id="birthday-text">今天是我的XX岁生日！</div>
@@ -4220,6 +4221,78 @@
             { type: 'article', title: '小时候词不达意，长大后言不由衷', date: '2026-10-16 0:00', link: 'https://mp.weixin.qq.com/s/HbRcI9PtZGepTpsGtD6URw' },
             { type: 'article', title: '流芳百世还是遗臭万年？', date: '2026-10-17 0:00', link: 'https://mp.weixin.qq.com/s/w96EyrTfbK5Xevynj-rBcA' },
             { type: 'article', title: '一个制度如何成为历史发展的阻碍？', date: '2026-10-18 0:00', link: 'https://mp.weixin.qq.com/s/PLVMWvtEo4Q7VBGsaiGFYA' },
+            { type: 'article', title: '当革命开始改造人的时候', date: '2026-12-29 0:00', link: 'https://mp.weixin.qq.com/s/Vkl9enYtGFuPfFMMwcXQnA' },
+            { type: 'article', title: '为什么总是有人热衷于宫斗？', date: '2026-12-28 0:00', link: 'https://mp.weixin.qq.com/s/M0m3Be5zOszhcSNhn0WOqQ' },
+            { type: 'article', title: '自由裁量权是谁的自由？', date: '2026-12-27 0:00', link: 'https://mp.weixin.qq.com/s/21ozk6lRtjLPLBxBuy7YhQ' },
+            { type: 'article', title: '你维护的是规则还是自己的利益？', date: '2026-12-26 0:00', link: 'https://mp.weixin.qq.com/s/-2qsBLa9qrTHhHyKfWVgQQ' },
+            { type: 'article', title: '学历歧视满足了谁的优越感？', date: '2026-12-25 0:00', link: 'https://mp.weixin.qq.com/s/qejdqaAEvzu6ef93mlG8wQ' },
+            { type: 'article', title: '谁在讲述美国的平权故事？', date: '2026-12-24 0:00', link: 'https://mp.weixin.qq.com/s/C-YZdbn0gYjv6r7JkqIbNw' },
+            { type: 'article', title: '从“病娇”看当代爱情的扭曲与物化', date: '2026-12-23 0:00', link: 'https://mp.weixin.qq.com/s/vS36Zkf2BU0eHjkf1Nit3g' },
+            { type: 'article', title: '选对专业就能改变命运？', date: '2026-12-22 0:00', link: 'https://mp.weixin.qq.com/s/dmbyIVkZH-fbxAmMXkm_pQ' },
+            { type: 'article', title: '是谁在曲解英雄主义？', date: '2026-12-21 0:00', link: 'https://mp.weixin.qq.com/s/j6LQAjznZ58p-ywL0izhwA' },
+            { type: 'article', title: '修仙界也开始拼爹了', date: '2026-12-20 0:00', link: 'https://mp.weixin.qq.com/s/0BWzHdiGqZ7T7KAlzG5PkQ' },
+            { type: 'article', title: '群众到底是不是乌合之众？', date: '2026-12-19 0:00', link: 'https://mp.weixin.qq.com/s/E6Y_kW1UfdKPX1ppbQf97w' },
+            { type: 'article', title: '天下乌鸦一般黑？', date: '2026-12-18 0:00', link: 'https://mp.weixin.qq.com/s/-fNP-sxBxnupF5Zeh7Ea3A' },
+            { type: 'article', title: '当革命成为一种文化商品', date: '2026-12-17 0:00', link: 'https://mp.weixin.qq.com/s/SXoEnMC8cUSAqcgx2FiOkA' },
+            { type: 'article', title: '谁在支配时间与空间？', date: '2026-12-16 0:00', link: 'https://mp.weixin.qq.com/s/gWr8Z-H97xxajzHzYXghdw' },
+            { type: 'article', title: '娱乐不应该只剩下消费', date: '2026-12-15 0:00', link: 'https://mp.weixin.qq.com/s/no6loOUXZsgH1cdXIaNqwQ' },
+            { type: 'article', title: '如何将社会不公包装成一碗心灵鸡汤？', date: '2026-12-14 0:00', link: 'https://mp.weixin.qq.com/s/plhYkoPuLN8zboJC3ulLoQ' },
+            { type: 'article', title: '医疗成了生意，患者成了顾客', date: '2026-12-13 0:00', link: 'https://mp.weixin.qq.com/s/-jcOnQ2gJ4D37FOuw-1J5Q' },
+            { type: 'article', title: '当科学披上神学的外衣', date: '2026-12-12 0:00', link: 'https://mp.weixin.qq.com/s/qmZNPqrdWZRCwDdELcQ0oA' },
+            { type: 'article', title: '上有所好，下必甚焉', date: '2026-12-11 0:00', link: 'https://mp.weixin.qq.com/s/Fq5XR3Rzj6mOStnWCQgX2g' },
+            { type: 'article', title: '没有PC版？那就自己做一个', date: '2026-12-10 0:00', link: 'https://mp.weixin.qq.com/s/z6HEkyj01gzKNSPhVQOXhg' },
+            { type: 'article', title: '拥护父权制的都是什么人？', date: '2026-12-09 0:00', link: 'https://mp.weixin.qq.com/s/D1kMtOlyaX6FiRtdcrHtmw' },
+            { type: 'article', title: '斜杠青年到底从何而来？', date: '2026-12-08 0:00', link: 'https://mp.weixin.qq.com/s/vitWTq7FA2uEOS_5UQwROA' },
+            { type: 'article', title: '一边赞美，一边亏待', date: '2026-12-07 0:00', link: 'https://mp.weixin.qq.com/s/XipWgJvP96IgsgnXqOrwJA' },
+            { type: 'article', title: '集体主义，还是整体主义？', date: '2026-12-06 0:00', link: 'https://mp.weixin.qq.com/s/JXKIi_9H5SK8SesiWMm9NQ' },
+            { type: 'article', title: '我为什么热衷于为游戏开发Mod？', date: '2026-12-05 0:00', link: 'https://mp.weixin.qq.com/s/sWcSe9LMMbFnlZ78_Iq7uA' },
+            { type: 'article', title: '谁在宣告无产阶级的失败？', date: '2026-12-04 0:00', link: 'https://mp.weixin.qq.com/s/GdwDfGT6JlV-kNUQ0o-pAw' },
+            { type: 'article', title: '是在歌颂劳动者，还是在冒犯劳动者？', date: '2026-12-03 0:00', link: 'https://mp.weixin.qq.com/s/oz3JWOGhigJjGCyuOvLXXg' },
+            { type: 'article', title: '短剧里的人民“赢了”', date: '2026-12-02 0:00', link: 'https://mp.weixin.qq.com/s/1mWOIztbvvaxy9FqhjkFYQ' },
+            { type: 'article', title: '每一个领域都要有马克思主义者', date: '2026-12-01 0:00', link: 'https://mp.weixin.qq.com/s/o1ij1Z3_OlaU2mDYftV6hw' },
+            { type: 'article', title: '每一代人都在厚古薄今', date: '2026-11-30 0:00', link: 'https://mp.weixin.qq.com/s/teCntEi5DZIGxetgXE7rrQ' },
+            { type: 'article', title: '屠龙少年何以终成恶龙？', date: '2026-11-29 0:00', link: 'https://mp.weixin.qq.com/s/pZrIOUt5SEBy3AdWCJyApA' },
+            { type: 'article', title: '无法改变世界的浪漫主义者', date: '2026-11-28 0:00', link: 'https://mp.weixin.qq.com/s/YlEUnGpObRR4XpEkMHYeQw' },
+            { type: 'article', title: '越脱离群众，越“优秀”', date: '2026-11-27 0:00', link: 'https://mp.weixin.qq.com/s/uFZD066agY97Om77jxJHUg' },
+            { type: 'article', title: '少年未改，热泪如常', date: '2026-11-26 0:00', link: 'https://mp.weixin.qq.com/s/Ek4H5jk0KyH1kUVcTGaYmA' },
+            { type: 'article', title: '破坏了旧世界，然后呢？', date: '2026-11-25 0:00', link: 'https://mp.weixin.qq.com/s/4U_zzalmw0W-OHiVYPBeMw' },
+            { type: 'article', title: '十三年过去了，我们还有时间玩游戏吗？', date: '2026-11-24 0:00', link: 'https://mp.weixin.qq.com/s/7i_pHRl7kXWk4hEoU47Bww' },
+            { type: 'article', title: '文化入侵看得见，阶级矛盾看不见', date: '2026-11-23 0:00', link: 'https://mp.weixin.qq.com/s/IM7aIOxpij0adgMniHytDw' },
+            { type: 'article', title: '当数学成为资产阶级的特权', date: '2026-11-22 0:00', link: 'https://mp.weixin.qq.com/s/XqEma9wzE2ON_bkEHiWkqg' },
+            { type: 'article', title: '“历史周期律”为什么是错的？', date: '2026-11-21 0:00', link: 'https://mp.weixin.qq.com/s/sJ-WgNcoadC178-kr0SuQg' },
+            { type: 'article', title: '当你开始仇视别人的幸福', date: '2026-11-20 0:00', link: 'https://mp.weixin.qq.com/s/bfeq8CuoWHWyYrewi53Bmg' },
+            { type: 'article', title: '当辩论赛成为一场精致的“诡辩秀”', date: '2026-11-19 0:00', link: 'https://mp.weixin.qq.com/s/XjRiQAUZAj0JZXCTuOJg6A' },
+            { type: 'article', title: '通胀的学历，浪费的青春', date: '2026-11-18 0:00', link: 'https://mp.weixin.qq.com/s/bC6kvh95VVveRS8KepZTKA' },
+            { type: 'article', title: '听话未必是一种美德', date: '2026-11-17 0:00', link: 'https://mp.weixin.qq.com/s/8FCWZ4WRfnTxEUTpVQhbmw' },
+            { type: 'article', title: '“你又为社会做了什么？”', date: '2026-11-16 0:00', link: 'https://mp.weixin.qq.com/s/lEydr0cuNS_WRqvL3LOIrw' },
+            { type: 'article', title: '庸俗辩证法为什么是错的？', date: '2026-11-15 0:00', link: 'https://mp.weixin.qq.com/s/EnAkNQs_hFrbaEiZOai7KQ' },
+            { type: 'article', title: '网络游戏如何收割失意者', date: '2026-11-14 0:00', link: 'https://mp.weixin.qq.com/s/2u_i-7glsgiYUjnh4yaM2Q' },
+            { type: 'article', title: 'AI杀死了自由创作？', date: '2026-11-13 0:00', link: 'https://mp.weixin.qq.com/s/YZy9e6PiV3I7FsUuzwi-9Q' },
+            { type: 'article', title: '当革命变成一个“贬义词”', date: '2026-11-12 0:00', link: 'https://mp.weixin.qq.com/s/N__TUS4TGvW4JhBKoQVJ1g' },
+            { type: 'article', title: '当房子成为婚姻的入场券', date: '2026-11-11 0:00', link: 'https://mp.weixin.qq.com/s/7qNOPOdwAViQfrS6dTjrYg' },
+            { type: 'article', title: '资本将如何侵占我们的生命？', date: '2026-11-10 0:00', link: 'https://mp.weixin.qq.com/s/kkWXuMP6jWGpF5fxw0ZPrA' },
+            { type: 'article', title: '世代创伤可在我这里终止？', date: '2026-11-09 0:00', link: 'https://mp.weixin.qq.com/s/0dnbob_8_elorSOD2DUAvw' },
+            { type: 'article', title: '当一切问题都被归咎于个人能力', date: '2026-11-08 0:00', link: 'https://mp.weixin.qq.com/s/1aGe3UrNFykn9dCUQhAKAw' },
+            { type: 'article', title: '别让资本定义我们的偶像', date: '2026-11-07 0:00', link: 'https://mp.weixin.qq.com/s/HoYtN5cA7PKUCw117EVylg' },
+            { type: 'article', title: '对强者毕恭毕敬，对弱者重拳出击', date: '2026-11-06 0:00', link: 'https://mp.weixin.qq.com/s/W96g3LLwULakRaBENxpvRA' },
+            { type: 'article', title: '我可怜的无产阶级同胞们啊', date: '2026-11-05 0:00', link: 'https://mp.weixin.qq.com/s/GuZDMZaz7FL1gmvB5fufyw' },
+            { type: 'article', title: '赞美雷锋，却在消解雷锋', date: '2026-11-04 0:00', link: 'https://mp.weixin.qq.com/s/pZPKcGIdJEkkAC802SIpkA' },
+            { type: 'article', title: '活得开心就不算浪费生命吗？', date: '2026-11-03 0:00', link: 'https://mp.weixin.qq.com/s/dQP9PdFlgZxCCTRuXF4f_w' },
+            { type: 'article', title: '解放，从拒绝被定价开始', date: '2026-11-02 0:00', link: 'https://mp.weixin.qq.com/s/JmRH9nIriA0A24mEtoDLGQ' },
+            { type: 'article', title: '欢迎来到人人自危的“大理论时代”', date: '2026-11-01 0:00', link: 'https://mp.weixin.qq.com/s/aKuNMj4HtYm1jvjHD9pw-g' },
+            { type: 'article', title: '浅谈“使命感”的妙用', date: '2026-10-31 0:00', link: 'https://mp.weixin.qq.com/s/tMCd3t_UAjGhIX6zgDxd-w' },
+            { type: 'article', title: '马克思主义不是谁的遮羞布', date: '2026-10-30 0:00', link: 'https://mp.weixin.qq.com/s/shaBLzYbfjxwjUgEhfLWqw' },
+            { type: 'article', title: '别让别人替你思考', date: '2026-10-29 0:00', link: 'https://mp.weixin.qq.com/s/4O34DKGqrDesnHywKm2xIg' },
+            { type: 'article', title: '当你同时得罪“小粉红”和“大殖子”', date: '2026-10-28 0:00', link: 'https://mp.weixin.qq.com/s/j_H4NvDXHV2dPvpDlJcCoA' },
+            { type: 'article', title: '给生活留一个回头看的机会', date: '2026-10-27 0:00', link: 'https://mp.weixin.qq.com/s/IAHoep1SxJjiLT7Jige0Hg' },
+            { type: 'article', title: '以善之名，行恶之实', date: '2026-10-26 0:00', link: 'https://mp.weixin.qq.com/s/LYrvNAyy1dRl0zW9v0IAqg' },
+            { type: 'article', title: '神明凭什么高高在上？', date: '2026-10-25 0:00', link: 'https://mp.weixin.qq.com/s/6Wvk4DFY2AvuXOXkOs-8vg' },
+            { type: 'article', title: '一边透支身体，一边花钱续命', date: '2026-10-24 0:00', link: 'https://mp.weixin.qq.com/s/31RuNbCO-nrc0HMMEQ0Tuw' },
+            { type: 'article', title: '疲惫的世界，疲惫的人', date: '2026-10-23 0:00', link: 'https://mp.weixin.qq.com/s/jA8THpsuRvMgkv5Y69se9g' },
+            { type: 'article', title: '那些不再值得纪念的生日', date: '2026-10-22 0:00', link: 'https://mp.weixin.qq.com/s/AGHijpR9g8_OjYLfKaeV6g' },
+            { type: 'article', title: '真是一个歌唱绝望的好时代啊', date: '2026-10-21 0:00', link: 'https://mp.weixin.qq.com/s/FQ-I3-9Ow0a3AKlriC1gPg' },
+            { type: 'article', title: '当人人都开始“问薪无愧”', date: '2026-10-20 0:00', link: 'https://mp.weixin.qq.com/s/RylV1uBMtz4BJEkpMOlnbA' },
+            { type: 'article', title: '如何识破转移矛盾的把戏？', date: '2026-10-19 0:00', link: 'https://mp.weixin.qq.com/s/EOVcgBq6aesiap65PK_ENg' },
             { type: 'article', title: '不问苍生问畜牲', date: '2026-08-02 0:00', link: 'https://mp.weixin.qq.com/s/aWoHgSlr85gWi1cfeDzsgg' },
             { type: 'article', title: '技术进步不属于全人类', date: '2026-07-31 0:00', link: 'https://mp.weixin.qq.com/s/AQMHV1HbPElJnQ4IOtve9g' },
             { type: 'article', title: '我们为什么反对帝国主义？', date: '2026-07-30 0:00', link: 'https://mp.weixin.qq.com/s/gBc50NcZwr6n0MsNQR9irg' },
@@ -4808,6 +4881,83 @@
             }
         };
 
+        // 纪念日特效配置（每年固定的公历纪念日，当天开屏 10 秒后降 emoji 雨并显示特辑）
+        // month: 0-11 表示 1-12 月；accent: 特辑卡片主色（RGB 三段值）
+        const memorialDays = [
+            {
+                month: 0, day: 1,
+                icon: '🎊',
+                title: '🎊 元旦特辑',
+                text: '新的一年已经到来。愿我们在新的三百多天里，依然保持清醒，也依然热爱生活。',
+                accent: '230, 57, 70',
+                emojis: ['🎉', '🎊', '🎈', '✨', '🎆', '🥂']
+            },
+            {
+                month: 11, day: 25,
+                icon: '🎄',
+                title: '🎄 圣诞特辑',
+                text: '今天是圣诞节。愿灯火与笑意属于每一个普通人，也愿寒冬里的每一次相聚都被温柔以待。',
+                accent: '46, 160, 67',
+                emojis: ['🎄', '🎁', '⭐', '🔔', '⛄', '🍬', '🦌']
+            },
+            {
+                month: 4, day: 1,
+                icon: '🛠️',
+                title: '🛠️ 劳动节特辑',
+                text: '今天是劳动节。愿每一份劳动都被尊重，愿每一个劳动者都能分享自己创造的果实。',
+                accent: '235, 130, 20',
+                emojis: ['🛠️', '⚒️', '🌾', '👷', '🔧', '🚩']
+            },
+            {
+                month: 11, day: 26,
+                icon: '🚩',
+                title: '🚩 毛泽东诞辰',
+                text: '今天是毛泽东同志诞辰纪念日。铭记“为人民服务”的初心，也铭记人民才是历史的创造者。',
+                accent: '200, 30, 40',
+                emojis: ['🚩', '⭐', '🌹', '📕']
+            },
+            {
+                month: 4, day: 5,
+                icon: '📕',
+                title: '📕 马克思诞辰',
+                text: '今天是卡尔·马克思诞辰纪念日。他留下的不只是一套理论，更是一种追问世界的方式。',
+                accent: '200, 30, 40',
+                emojis: ['📕', '🚩', '🌹', '✊']
+            },
+            {
+                month: 10, day: 28,
+                icon: '📕',
+                title: '📕 恩格斯诞辰',
+                text: '今天是弗里德里希·恩格斯诞辰纪念日。他与马克思共同写下的那些文字，至今仍在回答现实的问题。',
+                accent: '200, 30, 40',
+                emojis: ['📕', '🚩', '🌹', '✊']
+            },
+            {
+                month: 3, day: 22,
+                icon: '🚩',
+                title: '🚩 列宁诞辰',
+                text: '今天是列宁诞辰纪念日。一个把理论变成行动的人，值得被反复讨论，也值得被认真审视。',
+                accent: '200, 30, 40',
+                emojis: ['🚩', '⭐', '🌹', '✊']
+            },
+            {
+                month: 11, day: 18,
+                icon: '🚩',
+                title: '🚩 斯大林诞辰',
+                text: '今天是斯大林诞辰纪念日。关于他的争论从未停止，而历史终究要由人民来评判。',
+                accent: '200, 30, 40',
+                emojis: ['🚩', '⭐', '🌹', '✊']
+            },
+            {
+                month: 5, day: 14,
+                icon: '⭐',
+                title: '⭐ 切·格瓦拉诞辰',
+                text: '今天是切·格瓦拉诞辰纪念日。理想主义从不因年代久远而失效，让热血依然流淌在我们每一代人的心间。',
+                accent: '200, 30, 40',
+                emojis: ['⭐', '🚩', '🌹', '✊']
+            }
+        ];
+
         // 公告内容
         const announcementData = {
             text: '欢迎来到甄别宇宙！本站目前已接入 Cloudflare 与 GitHub 两大世界顶级安全团队的技术保障体系。您在浏览本站时，无需担心任何防御问题，数据安全与访问稳定性将由全球领先的安全基础设施保驾护航。与此同时，通过 Cloudflare 的全球智能网络，本站实现了全球访问加速，无论您身处何地，均可获得流畅、低延迟的访问体验。'
@@ -4821,13 +4971,13 @@
 
         // 音乐碎片 - 最近在听的音乐
         const musicData = [
-            { title: '慢慢别着急', desc: '肖斯塔', icon: '🎵' }
+            { title: 'The End Of The World', desc: 'Sienna Spiro', icon: '🎵' }
         ];
 
         // 游戏时刻 - 最近在玩的游戏
         const gameData = [
+            { title: 'Grand Theft Auto VI', desc: '人类游戏工业史上的巅峰与绝唱！', icon: '🎮'},
             { title: '影之刃零', desc: '重出江湖，独步武林。', icon: '🎮'},
-            { title: 'The First Berserker Khazan', desc: '魂穿《地下城与勇士》中的佩鲁斯帝国大将军卡赞。', icon: '🎮'}
         ];
 
         // 内容更新 - 最近更新的页面
@@ -5034,9 +5184,8 @@
             if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
         };
 
-        // 生日 emoji 雨：开屏 10 秒后开始降落，持续 30 秒结束（刷新页面才会重新触发）
-        const startBirthdayEmojiRain = () => {
-            const emojis = ['🎂', '🍰', '🧁', '🥳', '🎉', '🎊', '🎈', '🎁', '🎀', '🕯️'];
+        // 生日 / 纪念日 emoji 雨：开屏 10 秒后开始降落，持续 30 秒结束（刷新页面才会重新触发）
+        const startEmojiRain = (emojis = ['🎂', '🍰', '🧁', '🥳', '🎉', '🎊', '🎈', '🎁', '🎀', '🕯️']) => {
             const isMobile = window.matchMedia('(max-width: 768px)').matches;
             const layer = document.createElement('div');
             layer.className = 'emoji-rain';
@@ -5148,8 +5297,9 @@
             updateOnlineCount();
             setInterval(updateOnlineCount, 3000);
             
-            // 检查是否需要特殊公告（生日）
+            // 检查是否需要特殊公告（生日 / 纪念日）
             const isBirthday = month === newsConfig.birthday.month && day === newsConfig.birthday.day;
+            const memorial = isBirthday ? null : memorialDays.find(item => item.month === month && item.day === day);
             const daysUntil = getDaysUntilBirthday();
             const withinWeek = daysUntil <= 7 && daysUntil > 0;
             
@@ -5157,18 +5307,38 @@
             const announcementIconEl = document.getElementById('announcement-icon');
             const announcementTitleEl = document.getElementById('announcement-title');
             const birthdaySection = document.getElementById('news-birthday');
+            const birthdayIconEl = document.getElementById('birthday-icon');
+            const birthdayTitleEl = document.getElementById('birthday-title');
+            const birthdayTextEl = document.getElementById('birthday-text');
             const countdownSection = document.getElementById('news-countdown');
             const adventureSection = document.getElementById('news-adventure');
             
-            if (isBirthday) {
-                // 生日当天：显示生日特辑区，公告区保留
+            if (isBirthday || memorial) {
+                // 生日或纪念日当天：显示特辑区，公告区保留
+                const special = isBirthday ? {
+                    icon: '🎂',
+                    title: '🎉 生日特辑',
+                    text: `今天是我的${year - newsConfig.birthday.startYear}岁生日！感谢一路有你陪伴，愿今天的欢喜不只属于我，也属于每一位到来的你。`,
+                    accent: '',
+                    emojis: null
+                } : memorial;
+                
                 if (birthdaySection) {
                     birthdaySection.style.display = 'flex';
+                    if (special.accent) {
+                        birthdaySection.style.setProperty('--memo-accent', special.accent);
+                    } else {
+                        birthdaySection.style.removeProperty('--memo-accent');
+                    }
                 }
-                const age = year - newsConfig.birthday.startYear;
-                const birthdayTextEl = document.getElementById('birthday-text');
+                if (birthdayIconEl) {
+                    birthdayIconEl.textContent = special.icon;
+                }
+                if (birthdayTitleEl) {
+                    birthdayTitleEl.textContent = special.title;
+                }
                 if (birthdayTextEl) {
-                    birthdayTextEl.textContent = `今天是我的${age}岁生日！感谢一路有你陪伴，愿今天的欢喜不只属于我，也属于每一位到来的你。`;
+                    birthdayTextEl.textContent = special.text;
                 }
                 // 隐藏倒计时
                 if (countdownSection) {
@@ -5179,9 +5349,15 @@
                     adventureSection.style.display = 'none';
                 }
                 // 开屏 10 秒后开始降 emoji 雨
-                setTimeout(startBirthdayEmojiRain, 10000);
+                setTimeout(() => {
+                    if (special.emojis) {
+                        startEmojiRain(special.emojis);
+                    } else {
+                        startEmojiRain();
+                    }
+                }, 10000);
             } else {
-                // 非生日当天：隐藏生日特辑区
+                // 非特殊日期：隐藏特辑区
                 if (birthdaySection) {
                     birthdaySection.style.display = 'none';
                 }
